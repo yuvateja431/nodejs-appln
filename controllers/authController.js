@@ -85,7 +85,7 @@ exports.forgetPassword = async (req,res)=>{
 exports.resetPassword = async (req,res)=>{
     try{
         const {password} = req.body;
-        const {token} = req.params;
+        const {token} = req.params; 
         const db_user = await User.findOne({
             resetToken:token,
             resetTokenExpire:{$gt:Date.now()}
